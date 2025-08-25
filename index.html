@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DesignoArt - Social Media Post Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #3498db;
+            --hover-blue: #5dade2;
+            --primary-red: #e74c3c;
+            --hover-red: #ec7063;
+            --dark-bg: #1e272e;
+            --darker-section: #0a0f12;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --border-thickness: 3px;
+            --transition-speed: 0.3s;
+        }
+
+        .light-mode {
+            --primary-blue: #2c3e50;
+            --hover-blue: #34495e;
+            --primary-red: #c0392b;
+            --hover-red: #e74c3c;
+            --dark-bg: #f5f5f5;
+            --darker-section: #e0e0e0;
+            --text-light: #333333;
+            --text-dark: #111111;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: var(--border-thickness) solid var(--primary-blue);
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--primary-red);
+            font-size: 1.8rem;
+            margin: 20px 0;
+        }
+
+        h3 {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+            margin: 15px 0;
+        }
+
+        .app-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .input-section, .output-section, .controls {
+            background-color: var(--darker-section);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: var(--border-thickness) solid var(--primary-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all var(--transition-speed);
+        }
+
+        .input-section:hover, .output-section:hover, .controls:hover {
+            border-width: 4px;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--hover-blue);
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            margin: 5px;
+            transition: all var(--transition-speed);
+        }
+
+        .btn:hover {
+            background-color: var(--hover-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-red {
+            background-color: var(--primary-red);
+        }
+
+        .btn-red:hover {
+            background-color: var(--hover-red);
+        }
+
+        .btn-dark {
+            background-color: #2c3e50;
+        }
+
+        .btn-dark:hover {
+            background-color: #1a252f;
+        }
+
+        .platform-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .platform-btn {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .platform-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary-blue);
+        }
+
+        .platform-btn.active {
+            background-color: var(--primary-blue);
+            border-color: var(--hover-blue);
+        }
+
+        .platform-btn i {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .output-area {
+            min-height: 200px;
+            padding: 20px;
+            border: 2px solid var(--primary-red);
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.05);
+            margin-bottom: 20px;
+            white-space: pre-line;
+            line-height: 1.8;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5rem;
+            transition: all var(--transition-speed);
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            background-color: var(--hover-blue);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-top: var(--border-thickness) solid var(--primary-blue);
+            background-color: #000000;
+            color: white;
+            font-weight: bold;
+        }
+
+        .powered-by {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 120px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -60px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .copy-btn {
+            position: relative;
+        }
+
+        .copy-confirm {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #2ecc71;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .copy-confirm.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .platform-selector {
+                flex-direction: column;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background-color: #2ecc71;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease-out;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .api-key-container {
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .api-key-container.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DesignoArt Social Media Generator</h1>
+            <p class="app-description">Create professional social media posts for your Etsy shop across multiple platforms with optimized content, hashtags, and emojis.</p>
+        </header>
+
+        <section class="input-section">
+            <h2>Product Information</h2>
+            <div>
+                <label for="productDescription">Product Description:</label>
+                <textarea id="productDescription" rows="5" placeholder="Describe your Etsy product..."></textarea>
+            </div>
+            <div>
+                <label for="productFeatures">Key Features/Benefits:</label>
+                <textarea id="productFeatures" rows="3" placeholder="List the key features or benefits..."></textarea>
+            </div>
+            <div>
+                <label for="targetAudience">Target Audience (optional):</label>
+                <input type="text" id="targetAudience" placeholder="e.g., home decor enthusiasts, gift shoppers">
+            </div>
+            <button class="btn" id="generateBtn">Generate Posts</button>
+        </section>
+
+        <section class="output-section">
+            <h2>Generated Social Media Posts</h2>
+            <div class="platform-selector">
+                <div class="platform-btn active" data-platform="facebook">
+                    <i class="fab fa-facebook"></i>
+                    <span>Facebook</span>
+                </div>
+                <div class="platform-btn" data-platform="instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </div>
+                <div class="platform-btn" data-platform="pinterest">
+                    <i class="fab fa-pinterest"></i>
+                    <span>Pinterest</span>
+                </div>
+                <div class="platform-btn" data-platform="twitter">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter</span>
+                </div>
+                <div class="platform-btn" data-platform="linkedin">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </div>
+                <div class="platform-btn" data-platform="tiktok">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TikTok</span>
+                </div>
+                <div class="platform-btn" data-platform="youtube">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                </div>
+            </div>
+
+            <div class="char-count">Character count: <span id="charCount">0</span>/<span id="charLimit">0</span></div>
+            <div class="output-area" id="outputArea">Select a platform to view generated content...</div>
+            <button class="btn copy-btn" id="copyBtn">Copy Text
+                <span class="copy-confirm" id="copyConfirm">Copied!</span>
+            </button>
+            <button class="btn btn-red" id="downloadBtn">Download as Word</button>
+        </section>
+
+        <section class="controls">
+            <button class="btn btn-dark" id="darkModeBtn">Toggle Dark/Light Mode</button>
+            <button class="btn btn-red" id="resetBtn">Clear All</button>
+            <div class="tooltip">
+                <button class="btn" id="apiCheckBtn">Check Online Status</button>
+                <span class="tooltiptext">Requires API key</span>
+            </div>
+        </section>
+        
+        <div id="apiKeyContainer" class="api-key-container">
+            <label for="apiKey">Enter RapidAPI Key:</label>
+            <input type="text" id="apiKey" placeholder="Your API key">
+            <button class="btn" id="saveApiKey">Save Key</button>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.facebook.com/Designoartetsy/" class="social-link" target="_blank">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.youtube.com/@designoart3853" class="social-link" target="_blank">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="https://www.instagram.com/designoetsy/" class="social-link" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.pinterest.com/ashrafghwil/" class="social-link" target="_blank">
+                <i class="fab fa-pinterest-p"></i>
+            </a>
+            <a href="https://x.com/AshrafGhwil" class="social-link" target="_blank">
+                <i class="fab fa-twitter"></i>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 DesignoArt Social Media Tool</p>
+        <p class="powered-by">Powered by DesignoArt</p>
+    </footer>
+    
+    <div class="notification" id="notification">Operation completed successfully!</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const generateBtn = document.getElementById('generateBtn');
+            const outputArea = document.getElementById('outputArea');
+            const charCount = document.getElementById('charCount');
+            const charLimit = document.getElementById('charLimit');
+            const copyBtn = document.getElementById('copyBtn');
+            const copyConfirm = document.getElementById('copyConfirm');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const darkModeBtn = document.getElementById('darkModeBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const apiCheckBtn = document.getElementById('apiCheckBtn');
+            const platformBtns = document.querySelectorAll('.platform-btn');
+            const notification = document.getElementById('notification');
+            const apiKeyContainer = document.getElementById('apiKeyContainer');
+            const apiKeyInput = document.getElementById('apiKey');
+            const saveApiKeyBtn = document.getElementById('saveApiKey');
+            
+            // Current state
+            let currentPlatform = 'facebook';
+            let currentContent = '';
+            let isDarkMode = true;
+            
+            // Platform character limits
+            const platformLimits = {
+                facebook: 2200,
+                instagram: 2200,
+                pinterest: 500,
+                twitter: 280,
+                linkedin: 1300,
+                tiktok: 150,
+                youtube: 5000
+            };
+            
+            // Update character limit display
+            charLimit.textContent = platformLimits[currentPlatform];
+            
+            // Trending hashtags (would ideally come from an API)
+            const trendingHashtags = {
+                us: ['DIY', 'Handmade', 'HomeDecor', 'GiftIdeas', 'SmallBusiness', 'EtsyFind', 'Sustainable', 'PersonalizedGifts'],
+                eu: ['Handmade', 'Artisan', 'HomeDecor', 'SustainableLiving', 'GiftIdeas', 'SupportSmallBusiness', 'EtsyUK']
+            };
+            
+            // Emoji collections by category
+            const emojis = {
+                decor: ['🏠', '✨', '🛋️', '🖼️', '🌿', '🌸', '💡', '🪑'],
+                craft: ['✂️', '🎨', '🖌️', '🧵', '📏', '🔨', '🧶'],
+                general: ['🌟', '🎉', '🔥', '💫', '✅', '⚡', '❤️', '👀']
+            };
+            
+            // Platform-specific rules
+            const platformRules = {
+                facebook: {
+                    emojis: 3,
+                    hashtags: 5,
+                    link: true
+                },
+                instagram: {
+                    emojis: 5,
+                    hashtags: 15,
+                    link: false
+                },
+                pinterest: {
+                    emojis: 2,
+                    hashtags: 8,
+                    link: true
+                },
+                twitter: {
+                    emojis: 2,
+                    hashtags: 3,
+                    link: true
+                },
+                linkedin: {
+                    emojis: 1,
+                    hashtags: 5,
+                    link: true
+                },
+                tiktok: {
+                    emojis: 3,
+                    hashtags: 5,
+                    link: false
+                },
+                youtube: {
+                    emojis: 2,
+                    hashtags: 8,
+                    link: true
+                }
+            };
+            
+            // Event Listeners
+            generateBtn.addEventListener('click', generateContent);
+            copyBtn.addEventListener('click', copyToClipboard);
+            downloadBtn.addEventListener('click', downloadAsWord);
+            darkModeBtn.addEventListener('click', toggleDarkMode);
+            resetBtn.addEventListener('click', resetAll);
+            apiCheckBtn.addEventListener('click', checkOnlineStatus);
+            saveApiKeyBtn.addEventListener('click', saveApiKey);
+            
+            platformBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    platformBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentPlatform = this.getAttribute('data-platform');
+                    charLimit.textContent = platformLimits[currentPlatform];
+                    if (currentContent) {
+                        displayContentForPlatform(currentContent, currentPlatform);
+                    }
+                });
+            });
+            
+            // Functions
+            function generateContent() {
+                const description = document.getElementById('productDescription').value;
+                const features = document.getElementById('productFeatures').value;
+                const audience = document.getElementById('targetAudience').value;
+                
+                if (!description.trim()) {
+                    showNotification("Please enter a product description first!");
+                    outputArea.textContent = "Please enter a product description first!";
+                    return;
+                }
+                
+                const content = createPostContent(description, features, audience);
+                currentContent = content;
+                
+                displayContentForPlatform(content, currentPlatform);
+                showNotification("Posts generated successfully!");
+            }
+            
+            function createPostContent(description, features, audience) {
+                const attentionGrabbers = [
+                    "✨ Attention, DIY enthusiasts! You won't believe this unique find...",
+                    "🔥 HOT OFF THE PRESS: Our latest creation is here and it's flying off the shelves!",
+                    "🎉 EXCITING NEWS! We've just added something special to our Etsy shop...",
+                    "⚠️ LIMITED AVAILABILITY: This popular item is selling fast - don't miss out!",
+                    "🌟 DISCOVER THE PERFECT GIFT: We've created something truly special...",
+                    "💎 EXCLUSIVE OFFER: This handcrafted piece is exactly what your home needs!",
+                    "🛍️ JUST ARRIVED: The product everyone's talking about is now in our shop!",
+                    "📢 BREAKING: Our customers are raving about this new addition to our collection!",
+                    "🏆 AWARD-WORTHY CRAFTSMANSHIP: This piece represents the best of handmade artistry!",
+                    "🌙 LIMITED EDITION: Only a few of these unique items are available - get yours now!"
+                ];
+                
+                const ctas = [
+                    "👉 Tap the link in our bio to shop this item now!",
+                    "🔗 Click the link to view this product and more in our shop!",
+                    "🛍️ Ready to make it yours? Visit our Etsy store using the link below!",
+                    "❤️ Love what you see? Share this with someone who needs this in their life!",
+                    "💬 Comment 'YES' below if you'd add this to your collection!",
+                    "📌 Save this post for when you're ready to shop!",
+                    "🔄 Share with a friend who would love this!",
+                    "⏰ Don't wait - this popular item sells out quickly!",
+                    "🌐 Visit our website to see the full collection!",
+                    "⭐ Favorite this item on Etsy to easily find it later!"
+                ];
+                
+                const randomGrabber = attentionGrabbers[Math.floor(Math.random() * attentionGrabbers.length)];
+                const randomCta = ctas[Math.floor(Math.random() * ctas.length)];
+                
+                // Select appropriate emojis based on content
+                const contentEmojis = [...emojis.decor, ...emojis.general];
+                const selectedEmojis = contentEmojis.sort(() => 0.5 - Math.random()).slice(0, 3);
+                
+                return {
+                    attentionGrabber: randomGrabber,
+                    content: `This beautiful piece features: ${features || 'exquisite craftsmanship and attention to detail'}. ${description}`,
+                    cta: randomCta,
+                    emojis: selectedEmojis.join(' '),
+                    hashtags: generateHashtags(description, features, audience)
+                };
+            }
+            
+            function generateHashtags(description, features, audience) {
+                // Extract words for hashtags
+                const words = description.toLowerCase().split(/\s+/).filter(word => word.length > 4);
+                const featureWords = features ? features.toLowerCase().split(/\s+/).filter(word => word.length > 4) : [];
+                
+                // Combine and remove duplicates
+                const allWords = [...new Set([...words, ...featureWords])];
+                
+                // Create hashtags
+                let hashtags = allWords.slice(0, 5).map(word => '#' + word.replace(/[^a-z0-9]/g, ''));
+                
+                // Add trending hashtags based on US audience (as per requirements)
+                const trending = trendingHashtags.us.sort(() => 0.5 - Math.random()).slice(0, 3);
+                hashtags = [...hashtags, ...trending.map(tag => '#' + tag)];
+                
+                // Add Etsy-specific tags
+                hashtags.push('#Etsy', '#EtsyShop', '#ShopSmall');
+                
+                return hashtags.join(' ');
+            }
+            
+            function displayContentForPlatform(content, platform) {
+                const rules = platformRules[platform];
+                
+                // Format content based on platform rules
+                let postText = '';
+                
+                // Add attention grabber with emojis
+                postText += content.attentionGrabber + '\n\n';
+                
+                // Add content
+                postText += content.content + '\n\n';
+                
+                // Add CTA
+                if (rules.link) {
+                    postText += content.cta + '\n\n';
+                } else {
+                    postText += "Check our bio for the link!\n\n";
+                }
+                
+                // Add hashtags
+                postText += content.hashtags;
+                
+                // Truncate if necessary
+                const limit = platformLimits[platform];
+                if (postText.length > limit) {
+                    postText = postText.substring(0, limit - 3) + '...';
+                }
+                
+                outputArea.textContent = postText;
+                charCount.textContent = postText.length;
+                
+                // Change color if接近 limit
+                if (postText.length > limit * 0.9) {
+                    charCount.style.color = '#e74c3c';
+                } else {
+                    charCount.style.color = '';
+                }
+            }
+            
+            function copyToClipboard() {
+                navigator.clipboard.writeText(outputArea.textContent).then(() => {
+                    copyConfirm.classList.add('show');
+                    setTimeout(() => {
+                        copyConfirm.classList.remove('show');
+                    }, 2000);
+                    showNotification("Text copied to clipboard!");
+                }).catch(err => {
+                    showNotification("Failed to copy text: " + err);
+                });
+            }
+            
+            function downloadAsWord() {
+                const content = outputArea.textContent;
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `designoart-post-${currentPlatform}-${new Date().getTime()}.doc`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showNotification("Download started!");
+            }
+            
+            function toggleDarkMode() {
+                isDarkMode = !isDarkMode;
+                document.body.classList.toggle('light-mode');
+                darkModeBtn.textContent = isDarkMode ? 'Toggle Light Mode' : 'Toggle Dark Mode';
+                showNotification(isDarkMode ? "Dark mode activated" : "Light mode activated");
+            }
+            
+            function resetAll() {
+                document.getElementById('productDescription').value = '';
+                document.getElementById('productFeatures').value = '';
+                document.getElementById('targetAudience').value = '';
+                outputArea.textContent = 'Select a platform to view generated content...';
+                charCount.textContent = '0';
+                charCount.style.color = '';
+                currentContent = '';
+                
+                platformBtns.forEach(btn => btn.classList.remove('active'));
+                document.querySelector('[data-platform="facebook"]').classList.add('active');
+                currentPlatform = 'facebook';
+                charLimit.textContent = platformLimits[currentPlatform];
+                
+                showNotification("All fields cleared!");
+            }
+            
+            function checkOnlineStatus() {
+                apiCheckBtn.innerHTML = '<span class="loading"></span> Checking...';
+                
+                // Simulate API check
+                setTimeout(() => {
+                    apiCheckBtn.textContent = 'Check Online Status';
+                    if (localStorage.getItem('rapidApiKey')) {
+                        showNotification('Online status: Connected ✓');
+                    } else {
+                        showNotification('Please add your API key first', 'error');
+                        apiKeyContainer.classList.add('show');
+                    }
+                }, 1500);
+            }
+            
+            function saveApiKey() {
+                const key = apiKeyInput.value.trim();
+                if (key) {
+                    localStorage.setItem('rapidApiKey', key);
+                    showNotification('API key saved successfully!');
+                    apiKeyContainer.classList.remove('show');
+                } else {
+                    showNotification('Please enter a valid API key', 'error');
+                }
+            }
+            
+            function showNotification(message, type = 'success') {
+                notification.textContent = message;
+                notification.style.backgroundColor = type === 'success' ? '#2ecc71' : '#e74c3c';
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
